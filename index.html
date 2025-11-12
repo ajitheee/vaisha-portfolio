@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio - Health Services Administrator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* Light Mode - More Professional Palette */
+            --bg-color: #ffffff;
+            --text-color: #1f2937;
+            --secondary-text-color: #4b5563;
+            --card-bg-color: #f9fafb;
+            --card-border-color: #d1d5db;
+            --hero-title-accent-color: #007bff;
+            --skill-bar-bg: #e5e7eb;
+            --skill-bar-fill: #007bff;
+            --nav-bg: #f3f4f6;
+            --nav-text: #1f2937;
+            --nav-hover-bg: #e5e7eb;
+            --project-text-color: #1f2937;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode - Consistent with Professional Palette */
+            --bg-color: #111827;
+            --text-color: #e5e7eb;
+            --secondary-text-color: #c0c0c0;
+            --card-bg-color: #1f2937;
+            --card-border-color: #374151;
+            --hero-title-accent-color: #00A381; /* Classic green accent */
+            --skill-bar-bg: #374151;
+            --skill-bar-fill: #00A381; /* Classic green fill */
+            --nav-bg: #1f2937;
+            --nav-text: #e5e7eb;
+            --nav-hover-bg: #374151;
+            --project-text-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container-padding {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        @media (min-width: 640px) {
+            .container-padding {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .container-padding {
+                padding-left: 4rem;
+                padding-right: 4rem;
+            }
+        }
+        .card {
+            background-color: var(--card-bg-color);
+            border: 1px solid var(--card-border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .skill-bar-bg {
+            background-color: var(--skill-bar-bg);
+        }
+        .skill-bar-fill {
+            background-color: var(--skill-bar-fill);
+        }
+        .hero-section {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+        }
+        .hero-title {
+            font-size: 8rem;
+            line-height: 0.9;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            color: var(--hero-title-accent-color);
+            text-transform: uppercase;
+            font-family: 'Bell MT', serif;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+        }
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+        .slider.round {
+            border-radius: 30px;
+        }
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        #side-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 250px;
+            background-color: var(--nav-bg);
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 50;
+        }
+        #side-menu.open {
+            transform: translateX(0);
+        }
+        #side-menu a {
+            padding: 1rem 1.5rem;
+            display: block;
+            color: var(--nav-text);
+            font-weight: 500;
+            border-radius: 0.5rem;
+        }
+        #side-menu a:hover {
+            background-color: var(--nav-hover-bg);
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 40;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .person {
+            transform-origin: center;
+            animation: move-person 4s ease-in-out infinite alternate;
+        }
+        .person.left {
+            animation-name: move-person-left;
+        }
+        .person.right {
+            animation-name: move-person-right;
+        }
+        .thought-dot {
+            transform-origin: center;
+            opacity: 0;
+            animation: think-talk 4s ease-in-out infinite;
+        }
+        .thought-dot-1 { animation-delay: 0s; }
+        .thought-dot-2 { animation-delay: 0.2s; }
+        .thought-dot-3 { animation-delay: 0.4s; }
+        .thought-dot-4 { animation-delay: 2s; }
+        .thought-dot-5 { animation-delay: 2.2s; }
+        .thought-dot-6 { animation-delay: 2.4s; }
+
+        @keyframes move-person-left {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes move-person-right {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-20px); }
+            100% { transform: translateX(0); }
+        }
+        @keyframes think-talk {
+            0%, 40% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+            60% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+        .project-card {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 250px;
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+        .project-title-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+            padding: 1.5rem;
+        }
+        .project-title-overlay h3 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background-color: var(--card-bg-color);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu Button -->
+    <button id="menu-toggle" class="fixed top-6 left-6 z-50 text-gray-400 hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <nav id="side-menu" class="flex flex-col p-4 space-y-2">
+        <div class="flex justify-end p-2">
+            <button id="menu-close" class="text-gray-500 hover:text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <ul class="flex flex-col space-y-2">
+            <li><a href="#home" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Home</a></li>
+            <li><a href="#about" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">About</a></li>
+            <li><a href="#experience" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Experience</a></li>
+            <li><a href="#conferences" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Conferences</a></li>
+            <li><a href="#projects" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Projects</a></li>
+            <li><a href="#certifications" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Certifications</a></li>
+            <li><a href="#honors" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Honors & Awards</a></li>
+            <li><a href="#contact" class="hover:bg-[var(--nav-hover-bg)] rounded-xl">Contact Me</a></li>
+        </ul>
+    </nav>
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Hero Section -->
+    <div id="home" class="hero-section">
+        <div class="fixed top-6 right-6 z-20">
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        
+        <h1 class="hero-title mb-4">
+            VARALAXMI<br>MURUGAN
+        </h1>
+        <p class="text-lg" style="color: var(--secondary-text-color);">Graduate Student & Health Services Professional</p>
+        <div class="mt-8">
+            <svg width="250" height="70" viewBox="0 0 250 70" fill="none" stroke="var(--hero-title-accent-color)" stroke-width="2">
+                <!-- Person 1 (left) -->
+                <g class="person left">
+                    <circle cx="50" cy="30" r="10" fill="var(--hero-title-accent-color)"/>
+                    <line x1="50" y1="40" x2="50" y2="60" stroke="var(--hero-title-accent-color)"/>
+                </g>
+
+                <!-- Person 2 (right) -->
+                <g class="person right">
+                    <circle cx="200" cy="30" r="10" fill="var(--hero-title-accent-color)"/>
+                    <line x1="200" y1="40" x2="200" y2="60" stroke="var(--hero-title-accent-color)"/>
+                </g>
+
+                <!-- Thought dots (left to right) -->
+                <circle class="thought-dot thought-dot-1" cx="65" cy="15" r="3" fill="var(--hero-title-accent-color)" />
+                <circle class="thought-dot thought-dot-2" cx="75" cy="10" r="3" fill="var(--hero-title-accent-color)" />
+                <circle class="thought-dot thought-dot-3" cx="85" cy="5" r="3" fill="var(--hero-title-accent-color)" />
+                
+                <!-- Thought dots (right to left) -->
+                <circle class="thought-dot thought-dot-4" cx="185" cy="15" r="3" fill="var(--hero-title-accent-color)" />
+                <circle class="thought-dot thought-dot-5" cx="175" cy="10" r="3" fill="var(--hero-title-accent-color)" />
+                <circle class="thought-dot thought-dot-6" cx="165" cy="5" r="3" fill="var(--hero-title-accent-color)" />
+            </svg>
+        </div>
+    </div>
+    
+    <!-- NOTE: The problematic centered tagline has been REMOVED from this area. -->
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto container-padding">
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">About Me</h2>
+                
+                <!-- NEW: Structured Key Professional Focus Section (The content you wanted relocated) -->
+                <div class="card p-6 rounded-2xl mx-auto max-w-4xl mb-12 border-l-4 border-blue-500 dark:border-[#00A381] shadow-lg text-left">
+                    <h3 class="text-xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Key Professional Focus</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-3 gap-x-6 text-sm font-medium">
+                        <div class="flex items-start"><i class="fa-solid fa-graduation-cap pt-1 mr-2 text-blue-600 dark:text-[#00A381]"></i> Healthcare Administration & Management</div>
+                        <div class="flex items-start"><i class="fa-solid fa-code pt-1 mr-2 text-blue-600 dark:text-[#00A381]"></i> CPC, CRC, CAIMC-PMBA Certified</div>
+                        <div class="flex items-start"><i class="fa-solid fa-magnifying-glass-chart pt-1 mr-2 text-blue-600 dark:text-[#00A381]"></i> OP & HCC Medical Coding</div>
+                        <div class="flex items-start"><i class="fa-solid fa-users-line pt-1 mr-2 text-blue-600 dark:text-[#00A381]"></i> AAPC/PMBA Member</div>
+                        <div class="flex items-start"><i class="fa-solid fa-heart-pulse pt-1 mr-2 text-blue-600 dark:text-[#00A381]"></i> Patient-Centered Care</div>
+                        <div class="flex items-start"><i class="fa-solid fa-shield-halved pt-1 mr-2 text-blue-600 dark:text-[#00A381]"></i> Compliance & System Optimization</div>
+                    </div>
+                </div>
+
+                <!-- Revised and improved About statement -->
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    I am a highly driven graduate student pursuing a Master’s in Health Services Administration, with a robust foundation in medical coding (CPC, CRC, CAIMC-PMBA) and revenue cycle management. My expertise covers OP & HCC Medical Coding, ensuring regulatory compliance, and system optimization. I am passionate about leveraging technical knowledge and administrative leadership to advance patient-centered care and drive operational efficiency in complex healthcare environments.
+                    <br><br>
+                    My goal is to integrate my technical background with advanced leadership skills to foster innovation, enhance operational efficiency, and ensure rigorous compliance within healthcare systems.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Core Competencies</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    My expertise spans key areas crucial for success in healthcare administration.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Skill Card 1 -->
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-2">Healthcare Administration</h3>
+                    <p style="color: var(--secondary-text-color);" class="text-sm mb-4">Policy development, survey readiness, and regulatory compliance (HIPAA, CMS, Joint Commission).</p>
+                    <div class="skill-bar-bg h-2 rounded-full">
+                        <div class="skill-bar-fill h-2 rounded-full w-[95%]"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 2 -->
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-2">Operations Management</h3>
+                    <p style="color: var(--secondary-text-color);" class="text-sm mb-4">Expertise in scheduling optimization, patient flow management, and staff coordination.</p>
+                    <div class="skill-bar-bg h-2 rounded-full">
+                        <div class="skill-bar-fill h-2 rounded-full w-[90%]"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 3 -->
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-2">Revenue Cycle Management</h3>
+                    <p style="color: var(--secondary-text-color);" class="text-sm mb-4">Knowledge of Risk Adjustment (HCC), ICD-10-CM, CPT, HCPCS, and denials prevention.</p>
+                    <div class="skill-bar-bg h-2 rounded-full">
+                        <div class="skill-bar-fill h-2 rounded-full w-[98%]"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 4 -->
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-2">Quality & Safety</h3>
+                    <p style="color: var(--secondary-text-color);" class="text-sm mb-4">Developing and implementing quality improvement projects and leveraging data for decision-making.</p>
+                    <div class="skill-bar-bg h-2 rounded-full">
+                        <div class="skill-bar-fill h-2 rounded-full w-[92%]"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 5 -->
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-2">Analytics & Tools</h3>
+                    <p style="color: var(--secondary-text-color);" class="text-sm mb-4">Proficiency with Epic/Cerner EHR, Office 365, Tableau, Power BI, and Excel (Pivot/VLOOKUP).</p>
+                    <div class="skill-bar-bg h-2 rounded-full">
+                        <div class="skill-bar-fill h-2 rounded-full w-[95%]"></div>
+                    </div>
+                </div>
+                <!-- Skill Card 6 -->
+                <div class="card p-6 rounded-2xl">
+                    <h3 class="font-bold text-lg mb-2">Leadership</h3>
+                    <p style="color: var(--secondary-text-color);" class="text-sm mb-4">Skills in team management, stakeholder communication, conflict resolution, and cultural competency.</p>
+                    <div class="skill-bar-bg h-2 rounded-full">
+                        <div class="skill-bar-fill h-2 rounded-full w-[90%]"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Professional Experience</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    Highlighting key roles and measurable achievements in my career.
+                </p>
+            </div>
+            <div class="space-y-12">
+                <!-- Job Entry 1 -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">August 2025 - Present</h4>
+                        <h3 class="text-xl font-bold">Teaching Associate</h3>
+                        <p style="color: var(--secondary-text-color);">California State University, San Bernardino, CA</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Conducted lab sessions and demonstrated experimental techniques, providing hands-on guidance to public health undergraduate students to help them better understand course concepts.</li>
+                        <li>Ensured compliance with all safety protocols, responsibly handled lab equipment and hazardous materials, and promptly reported any issues.</li>
+                        <li>Supported faculty and students by creating and maintaining a safe and effective learning environment and providing troubleshooting assistance during lab sessions.</li>
+                    </ul>
+                </div>
+                
+                <!-- Job Entry 2 -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">January 2025 - Present</h4>
+                        <h3 class="text-xl font-bold">Department Ambassador</h3>
+                        <p style="color: var(--secondary-text-color);">California State University, San Bernardino, CA</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Supported the Department of Health Science and Human Ecology by organizing and managing information booths at graduate events, providing resources and guidance to prospective students.</li>
+                        <li>Guided high school, undergraduate, and graduate students through the admissions process, prepared promotional materials, and assisted with event coordination for Meeting of Minds Research Week.</li>
+                    </ul>
+                </div>
+
+                <!-- Job Entry 3 -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">March 2024 - December 2024</h4>
+                        <h3 class="text-xl font-bold">Associate OP Coder</h3>
+                        <p style="color: var(--secondary-text-color);">Accumed APM Medical Billers, India</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Applied healthcare administration knowledge to enhance patient encounter management under HIPAA compliance, ensuring accurate and compliant coding with ICD-10-CM, CPT, and HCPCS codes for outpatient diagnoses and procedures.</li>
+                        <li>Collaborated with interdisciplinary teams and medical professionals to clarify procedures and diagnoses, ensuring complete and accurate documentation to improve processes and simplify claims management.</li>
+                        <li>Managed various insurance claims including deductible, co-pay, and self-pay for multiple insurance plans and premium structures.</li>
+                    </ul>
+                </div>
+
+                <!-- Job Entry 4 -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">March 2023 - January 2024</h4>
+                        <h3 class="text-xl font-bold">Senior Medical Coder</h3>
+                        <p style="color: var(--secondary-text-color);">Smart Health RCM, India</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Applied extensive knowledge of medical anatomy and physiology, along with ICD-10-CM coding expertise, to accurately assign diagnostic and procedural codes for a variety of healthcare specialties.</li>
+                        <li>Contributed to major Change Healthcare projects, including Medicare Part C & D and Medicaid full coding, ensuring comprehensive diagnosis coding while adhering to all HIPAA rules and treatment plans.</li>
+                        <li>Played a key role in the Cotiviti Aetna project, conducting regular audits to identify and correct coding discrepancies, which resulted in a 97% increase in coding accuracy while adhering to HIPAA regulations.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conferences Section -->
+        <section id="conferences" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Conferences</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    A summary of my participation in key industry conferences.
+                </p>
+            </div>
+            <div class="space-y-12">
+                <!-- Conference Entry 1 -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">April 21 – April 23 2025</h4>
+                        <h3 class="text-xl font-bold">CSU Health Policy Conference 2024 – 2025</h3>
+                        <p style="color: var(--secondary-text-color);">Participant, Sacramento, California</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Participated in the CSU Health Policy Conference, engaging in discussions on emerging health policy trends and issues impacting California and the nation.</li>
+                        <li>Explored critical topics such as health equity, mental health access, and public health funding, and attended panel sessions with leaders from the California Department of Public Health (CDPH) to learn about statewide initiatives and policy development.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Updated with clickable cards and modals) -->
+        <section id="projects" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Projects</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    Showcasing key projects and achievements that demonstrate my skills and passion for healthcare innovation.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 Card -->
+                <div class="project-card group cursor-pointer relative" data-project-id="onboarding" style="background-color: #cddce5;">
+                    <div class="project-title-overlay">
+                        <h3 class="font-bold">Optimizing Patient Onboarding & Communication</h3>
+                    </div>
+                </div>
+                <!-- Project 2 Card -->
+                <div class="project-card group cursor-pointer relative" data-project-id="quality" style="background-color: #95d5b2;">
+                    <div class="project-title-overlay">
+                        <h3 class="font-bold">Data-Driven Quality Improvement Initiative</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Certifications</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    Professional certifications that demonstrate my expertise and technical skills.
+                </p>
+            </div>
+            <div class="space-y-8">
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">January 2024</h4>
+                        <h3 class="text-xl font-bold">Certified Professional Coder (AAPC)</h3>
+                        <p style="color: var(--secondary-text-color);">Authorized by the American Academy of Professional Coder</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Awarded this certification for demonstrating proficiency in medical coding for physician services.</li>
+                    </ul>
+                </div>
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">January 2024</h4>
+                        <h3 class="text-xl font-bold">Certified AI Medical Coder (PMBA)</h3>
+                        <p style="color: var(--secondary-text-color);">Authorized by the Professional Medical Billers Association</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Demonstrated proficiency in using AI tools for medical coding, showing adaptability to modern healthcare technology.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Honors & Awards Section -->
+        <section id="honors" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Honors & Awards</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    Recognitions that demonstrate my commitment to academic and professional excellence.
+                </p>
+            </div>
+            <div class="space-y-8">
+                 <!-- Phi Beta Delta Award -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">Spring 2025 - Fall 2025</h4>
+                        <h3 class="text-xl font-bold">Phi Beta Delta Gamma Lambda Chapter Scholarship</h3>
+                        <p style="color: var(--secondary-text-color);">Honor society for international scholars</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Awarded in recognition of Presidential PBD Scholarship Award for academic excellence, leadership, and commitment to service.</li>
+                    </ul>
+                </div>
+                <!-- CSU Grant -->
+                <div class="relative card p-8 rounded-2xl flex flex-col md:flex-row items-start md:space-x-8">
+                    <div class="w-full md:w-1/4 flex-shrink-0 text-center md:text-left mb-4 md:mb-0">
+                        <h4 class="text-md font-semibold" style="color: var(--secondary-text-color);">January 2025 - May 2025</h4>
+                        <h3 class="text-xl font-bold">California State University, San Bernardino</h3>
+                        <p style="color: var(--secondary-text-color);">Grant</p>
+                    </div>
+                    <ul class="list-disc list-inside space-y-2 w-full md:w-3/4" style="color: var(--secondary-text-color);">
+                        <li>Participated in the Creating Inclusive Pathways to Allied Health Professions (CIPAHP) mentorship program, engaging in monthly meetings with professionals to discuss career development and completing activities to foster leadership skills.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Modal (Hidden by default) -->
+        <div id="project-modal" class="modal">
+            <div class="modal-content relative">
+                <button id="modal-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                    <i class="fa-solid fa-xmark fa-xl"></i>
+                </button>
+                <h3 id="modal-title" class="text-2xl font-bold mb-4" style="color: var(--hero-title-accent-color);"></h3>
+                <p id="modal-summary" class="text-lg mb-6" style="color: var(--secondary-text-color);"></p>
+                <h4 class="text-xl font-bold mb-2">Key Skills Used</h4>
+                <ul id="skills-list" class="list-disc list-inside space-y-2 text-sm" style="color: var(--secondary-text-color);"></ul>
+            </div>
+        </diV>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4" style="color: var(--hero-title-accent-color);">Get In Touch</h2>
+                <p class="text-lg" style="color: var(--secondary-text-color); max-w: 42rem; margin-left: auto; margin-right: auto;">
+                    I am open to new opportunities and collaborations. Feel free to reach out to discuss how I can contribute to your organization.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6 mt-8">
+                    <!-- Download Resume Button -->
+                    <a href="#" id="resume-download-link" 
+                       class="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition-colors shadow-xl transform hover:scale-[1.02]">
+                        <i class="fa-solid fa-download mr-2"></i> Download Resume
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap justify-center mt-8 text-lg space-y-4 md:space-y-0 md:space-x-8" style="color: var(--secondary-text-color);">
+                    <!-- Email -->
+                    <div class="flex items-center space-x-2 w-full md:w-auto justify-center">
+                        <i class="fa-solid fa-envelope text-gray-700 dark:text-gray-300"></i>
+                        <a href="mailto:008807611@coyote.csusb.edu" class="hover:underline">008807611@coyote.csusb.edu</a>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="flex items-center space-x-2 w-full md:w-auto justify-center">
+                        <i class="fa-solid fa-phone text-gray-700 dark:text-gray-300"></i>
+                        <a href="tel:+16616663122" class="hover:underline">+1 661 666 3122</a>
+                    </div>
+
+                    <!-- LinkedIn -->
+                    <div class="flex items-center space-x-2 w-full md:w-auto justify-center">
+                        <i class="fa-brands fa-linkedin text-gray-700 dark:text-gray-300"></i>
+                        <a href="https://www.linkedin.com/in/varalaxmi-murugan/" target="_blank" class="hover:underline">LinkedIn Profile</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm">
+            <p>&copy; 2025 Varalaxmi Murugan. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuClose = document.getElementById('menu-close');
+            const sideMenu = document.getElementById('side-menu');
+            const navLinks = sideMenu.querySelectorAll('a');
+            const overlay = document.getElementById('overlay');
+            const resumeLink = document.getElementById('resume-download-link');
+
+            // Modal elements
+            const projectCards = document.querySelectorAll('.project-card');
+            const modal = document.getElementById('project-modal');
+            const modalClose = document.getElementById('modal-close');
+            const modalTitle = document.getElementById('modal-title');
+            const modalSummary = document.getElementById('modal-summary');
+            const skillsList = document.getElementById('skills-list');
+
+            // IMPORTANT: Update this URL with the actual link to your PDF resume
+            const RESUME_URL = '#'; 
+            
+            // Resume Download Link Handler
+            resumeLink.addEventListener('click', (e) => {
+                if (RESUME_URL === '#') {
+                    e.preventDefault();
+                    console.warn("ACTION REQUIRED: Please update the RESUME_URL variable in the <script> block with the actual link to your PDF resume.");
+                    // Using a custom modal/message box is preferred over alert(), but for a dev instruction, a simple alert is used here for brevity.
+                    alert("Please update the Resume Download Link (RESUME_URL variable in the script)!");
+                } else {
+                    resumeLink.href = RESUME_URL;
+                }
+            });
+
+
+            const projectsData = {
+                'onboarding': {
+                    title: 'Optimizing Patient Onboarding & Communication',
+                    summary: 'This project focuses on designing and implementing a new digital intake system to streamline the patient onboarding process. By automating data collection and integrating it with existing EHR systems, the project reduces administrative burden, minimizes human error, and improves the overall patient experience. Key outcomes include a significant reduction in patient wait times and an increase in data accuracy for billing and clinical records.',
+                    skills: [
+                        'Process Improvement',
+                        'Healthcare Technology',
+                        'EHR Management',
+                        'Change Management',
+                        'Data Integrity'
+                    ]
+                },
+                'quality': {
+                    title: 'Data-Driven Quality Improvement Initiative',
+                    summary: 'This initiative uses healthcare data analytics to identify and address key areas for quality improvement within a clinical setting. By analyzing metrics such as readmission rates, patient satisfaction scores, and medication adherence, the project recommends actionable strategies to enhance patient outcomes and operational efficiency. The goal is to establish a continuous improvement cycle that leads to better care, reduced costs, and improved regulatory compliance.',
+                    skills: [
+                        'Data Analysis',
+                        'Quality Management',
+                        'Performance Metrics',
+                        'Strategic Planning',
+                        'Regulatory Compliance'
+                    ]
+                }
+            };
+            
+            // Function to set the theme
+            const setTheme = (theme) => {
+                body.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+            };
+
+            // Function to close the side menu
+            const closeMenu = () => {
+                sideMenu.classList.remove('open');
+                overlay.classList.remove('visible');
+            };
+
+            // Function to open the modal
+            const openModal = (projectId) => {
+                const project = projectsData[projectId];
+                if (project) {
+                    modalTitle.textContent = project.title;
+                    modalSummary.textContent = project.summary;
+                    skillsList.innerHTML = '';
+                    project.skills.forEach(skill => {
+                        const li = document.createElement('li');
+                        li.textContent = skill;
+                        skillsList.appendChild(li);
+                    });
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+            };
+
+            // Function to close the modal
+            const closeModal = () => {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            };
+
+
+            // Check for saved theme preference or default to dark mode
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme) {
+                setTheme(savedTheme);
+                if (savedTheme === 'dark') {
+                    toggle.checked = true;
+                }
+            } else {
+                // Default to dark mode if no theme is saved
+                setTheme('dark');
+                toggle.checked = true;
+            }
+
+            // Listen for toggle changes
+            toggle.addEventListener('change', (event) => {
+                if (event.target.checked) {
+                    setTheme('dark');
+                } else {
+                    setTheme('light');
+                }
+            });
+
+            // Listen for menu toggle clicks
+            menuToggle.addEventListener('click', (event) => {
+                event.preventDefault();
+                sideMenu.classList.add('open');
+                overlay.classList.add('visible');
+            });
+
+            // Listen for menu close button clicks
+            menuClose.addEventListener('click', (event) => {
+                event.preventDefault();
+                closeMenu();
+            });
+
+            // Listen for overlay clicks to close the menu
+            overlay.addEventListener('click', () => {
+                closeMenu();
+            });
+
+            // Close the menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Event listeners for project cards
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const projectId = card.getAttribute('data-project-id');
+                    openModal(projectId);
+                });
+            });
+
+            // Event listener for modal close button
+            modalClose.addEventListener('click', closeModal);
+
+            // Close modal when clicking outside of it
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
